@@ -221,6 +221,13 @@ export async function signUpWorker(
           "Database rejected signup: apply migration 20261228_worker_username_flexible_length.sql in Supabase SQL Editor (or try a unique username/email).",
       };
     }
+    if (/confirmation email|sending.*email|rate limit|smtp/i.test(rawMsg)) {
+      return {
+        ok: false,
+        error:
+          "Supabase confirmation email failed (email rate limit / SMTP). In Supabase → Authentication → Providers → Email, turn OFF 'Confirm email' (Admin approval still protects login) or set up Custom SMTP.",
+      };
+    }
     return { ok: false, error: rawMsg || "Could not create worker account." };
   }
 
