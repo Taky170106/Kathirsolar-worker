@@ -6,11 +6,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, HardHat, Loader2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import WorkerAppDownloadButton from "@/components/app-download-button";
+import { useWorkerLanguage, WorkerLanguageToggle } from "@/components/language-provider";
 import { signInWorker } from "@/lib/actions/auth";
 
 function WorkerLoginForm() {
   const router = useRouter();
   const params = useSearchParams();
+  const { pick } = useWorkerLanguage();
   const adminBlocked = params.get("error") === "admin-not-allowed";
   const initialUsername = params.get("username") || "";
 
@@ -32,13 +34,21 @@ function WorkerLoginForm() {
       result = await signInWorker({ identifier, password });
     } catch {
       setLoading(false);
-      toast.error("Unable to reach authentication server. Please retry.");
+      toast.error(
+        pick(
+          "Unable to reach authentication server. Please retry.",
+          "அங்கீகார சேவையகத்தை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+        )
+      );
       return;
     }
     setLoading(false);
 
     if (!result.ok || !result.data) {
-      const msg = !result.ok && result.error && result.error !== "{}" ? result.error : "Sign in failed.";
+      const msg =
+        !result.ok && result.error && result.error !== "{}"
+          ? result.error
+          : pick("Sign in failed.", "உள்நுழைவு தோல்வியடைந்தது.");
       if (!result.ok && result.field) {
         setFieldError({ field: result.field, message: msg });
       }
@@ -47,12 +57,17 @@ function WorkerLoginForm() {
     }
 
     if (result.data.redirectTo.startsWith("http")) {
-      toast.info("CRM Staff/Admin account — redirecting to main CRM portal...");
+      toast.info(
+        pick(
+          "CRM Staff/Admin account — redirecting to main CRM portal...",
+          "CRM பணியாளர்/நிர்வாகி கணக்கு — முதன்மை CRM தளத்திற்கு மாற்றுகிறது..."
+        )
+      );
       window.location.href = result.data.redirectTo;
       return;
     }
 
-    toast.success("Welcome back!");
+    toast.success(pick("Welcome back!", "மீண்டும் வரவேற்கிறோம்!"));
     router.replace(result.data.redirectTo);
     router.refresh();
   }
@@ -60,6 +75,9 @@ function WorkerLoginForm() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#F0FFF0] via-white to-[#FFE36B]/25 px-4 py-10">
       <div className="w-full max-w-md rounded-3xl border border-green-200 bg-white p-8 shadow-lg">
+        <div className="mb-3 flex justify-end">
+          <WorkerLanguageToggle />
+        </div>
         <div className="flex flex-col items-center text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

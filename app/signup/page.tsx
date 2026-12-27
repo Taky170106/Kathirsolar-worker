@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, HardHat, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { useWorkerLanguage, WorkerLanguageToggle } from "@/components/language-provider";
 import { signUpWorker } from "@/lib/actions/auth";
 
 export default function WorkerSignupPage() {
   const router = useRouter();
+  const { pick } = useWorkerLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [createdPending, setCreatedPending] = useState(false);
@@ -47,11 +49,21 @@ export default function WorkerSignupPage() {
     event.preventDefault();
     const em = form.email.trim().toLowerCase();
     if (accountType === "worker" && !em.includes(".worker@")) {
-      toast.error("Worker email must use format: yourname.worker@gmail.com");
+      toast.error(
+        pick(
+          "Worker email must use format: yourname.worker@gmail.com",
+          "பணியாளர் மின்னஞ்சல் format: yourname.worker@gmail.com என இருக்க வேண்டும்"
+        )
+      );
       return;
     }
     if (accountType === "staff" && !em.includes(".staff@")) {
-      toast.error("Staff email must use format: yourname.staff@gmail.com");
+      toast.error(
+        pick(
+          "Staff email must use format: yourname.staff@gmail.com",
+          "அலுவலக பணியாளர் மின்னஞ்சல் format: yourname.staff@gmail.com என இருக்க வேண்டும்"
+        )
+      );
       return;
     }
     setLoading(true);
@@ -65,11 +77,21 @@ export default function WorkerSignupPage() {
 
     if (result.data?.confirmationRequired) {
       setCreatedPending(true);
-      toast.success("Worker registration submitted! Awaiting email & Admin approval.");
+      toast.success(
+        pick(
+          "Worker registration submitted! Awaiting email & Admin approval.",
+          "பணியாளர் பதிவு சமர்ப்பிக்கப்பட்டது! மின்னஞ்சல் & நிர்வாகி ஒப்புதலுக்காகக் காத்திருக்கிறது."
+        )
+      );
       return;
     }
 
-    toast.success("Worker account registered! Waiting for Admin approval.");
+    toast.success(
+      pick(
+        "Worker account registered! Waiting for Admin approval.",
+        "பணியாளர் கணக்கு பதிவு செய்யப்பட்டது! நிர்வாகி ஒப்புதலுக்காகக் காத்திருக்கிறது."
+      )
+    );
     router.replace("/pending");
   }
 
@@ -77,14 +99,22 @@ export default function WorkerSignupPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#F0FFF0] via-white to-[#FFE36B]/25 px-4 py-10">
         <div className="w-full max-w-md rounded-3xl border border-green-200 bg-white p-8 text-center shadow-lg space-y-4">
+          <div className="flex justify-end">
+            <WorkerLanguageToggle />
+          </div>
           <CheckCircle2 className="mx-auto h-12 w-12 text-[#166534]" />
           <h1 className="text-xl font-bold text-gray-900">Worker Account Submitted</h1>
           <p className="text-sm text-gray-600">
-            Your worker profile for <strong>{form.fullName}</strong> has been created as{" "}
-            <span className="font-semibold text-[#D98024]">Pending Admin Approval</span>.
+            {pick(
+              `Your worker profile for ${form.fullName} has been created as Pending Admin Approval.`,
+              `${form.fullName} க்கான பணியாளர் சுயவிவரம் நிர்வாகி ஒப்புதலுக்காக நிலுவையில் உள்ளது.`
+            )}
           </p>
           <p className="text-xs text-gray-500">
-            Please verify your email link if requested, and ask your Kathir Solar Administrator to approve your account in the CRM Team panel.
+            {pick(
+              "Please verify your email link if requested, and ask your Kathir Solar Administrator to approve your account in the CRM Team panel.",
+              "தேவைப்பட்டால் மின்னஞ்சல் இணைப்பைச் சரிபார்த்து, CRM குழுப் பக்கத்தில் நிர்வாகி ஒப்புதல் வழங்கக் கேளுங்கள்."
+            )}
           </p>
           <Link
             href="/login"
@@ -112,13 +142,16 @@ export default function WorkerSignupPage() {
               <h1 className="text-xl font-bold text-gray-900">Worker Profile & Account Signup</h1>
             </div>
           </div>
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#166534] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Login
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <WorkerLanguageToggle />
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#166534] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Login
+            </Link>
+          </div>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-900">
@@ -144,8 +177,10 @@ export default function WorkerSignupPage() {
               </button>
             </div>
             <p>
-              Use <strong>{accountType === "worker" ? "name.worker@gmail.com" : "name.staff@gmail.com"}</strong>. New accounts stay{" "}
-              <strong>Pending</strong> until verified &amp; approved by Admin.
+              {pick(
+                `Use ${accountType === "worker" ? "name.worker@gmail.com" : "name.staff@gmail.com"}. New accounts stay Pending until verified & approved by Admin.`,
+                `${accountType === "worker" ? "name.worker@gmail.com" : "name.staff@gmail.com"} பயன்படுத்தவும். நிர்வாகி ஒப்புதல் வழங்கும் வரை கணக்கு நிலுவையில் இருக்கும்.`
+              )}
             </p>
           </div>
           <button
@@ -153,19 +188,19 @@ export default function WorkerSignupPage() {
             onClick={() => applyEmailTag(accountType)}
             className="rounded-lg bg-[#166534] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-green-800"
           >
-            Auto-format .{accountType}@
+            {pick(`Auto-format .${accountType}@`, `தானாக அமை .${accountType}@`)}
           </button>
         </div>
 
         <form onSubmit={onSubmit} className="mt-5 grid gap-4 md:grid-cols-2">
           <div>
             <label className="mb-1 block text-xs font-semibold text-gray-700">
-              Username (8–12 chars) *
+              Username *
             </label>
             <input
               value={form.username}
               onChange={(e) => update("username", e.target.value)}
-              placeholder="e.g. ravi_tech01"
+              placeholder="e.g. ravi or ravi_tech01"
               className="h-10 w-full rounded-xl border border-gray-200 px-3 text-sm"
               required
             />
@@ -257,7 +292,7 @@ export default function WorkerSignupPage() {
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-gray-700">
-              Password (8+ chars) *
+              Password (at least 8 chars) *
             </label>
             <div className="relative">
               <input

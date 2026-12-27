@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { useWorkerLanguage, WorkerLanguageToggle } from "@/components/language-provider";
 import { supabase } from "@/lib/supabase";
 import {
   buildWhatsAppWorkInProgressOtpUrl,
@@ -47,6 +48,7 @@ export default function PublicWorkerTrackPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = use(params);
+  const { language, pick } = useWorkerLanguage();
   const [loading, setLoading] = useState(true);
   const [tracking, setTracking] = useState<PublicTrackingPayload | null>(null);
   const [rating, setRating] = useState(5);
@@ -190,6 +192,9 @@ export default function PublicWorkerTrackPage({
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#F0FFF0] via-white to-[#FFE36B]/20 px-4 py-8">
       <div className="mx-auto max-w-2xl space-y-6">
+        <div className="flex justify-end">
+          <WorkerLanguageToggle />
+        </div>
         <div className="flex flex-col items-center text-center">
           <div className="rounded-2xl border border-green-100 bg-white p-2 shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -237,7 +242,8 @@ export default function PublicWorkerTrackPage({
                         : "Solar Site Work Scheduled (Awaiting Arrival / OTP)"}
                     </p>
                     <p className="text-xs opacity-80">
-                      Expected window: {tracking.expected_delivery_window || "by 7pm today"}
+                      {pick("Expected window", "எதிர்பார்க்கப்படும் நேரம்")}:{" "}
+                      {tracking.expected_delivery_window || pick("by 7pm today", "இன்று மாலை 7 மணிக்குள்")}
                     </p>
                   </div>
                 </div>
@@ -265,12 +271,16 @@ export default function PublicWorkerTrackPage({
               <section className="rounded-3xl border border-green-200 bg-white p-5 space-y-3 shadow-xs">
                 <div className="space-y-1">
                   <h2 className="text-sm font-bold text-gray-900">
-                    Confirm <span className="ks-key-term">Technician Arrival</span> at Your Site
+                    {pick(
+                      "Confirm Technician Arrival at Your Site",
+                      "உங்கள் தளத்தில் தொழில்நுட்ப வல்லுநர் வருகையை உறுதிப்படுத்தவும்"
+                    )}
                   </h2>
                   <p className="text-xs text-gray-600">
-                    Once you tap <span className="ks-key-term">Arrived</span>, your job moves to{" "}
-                    <span className="ks-key-term">Work In Progress</span> and your{" "}
-                    <span className="ks-key-term">6-Digit Completion OTP</span> alert is sent on WhatsApp.
+                    {pick(
+                      "Once you tap Arrived, your job moves to Work In Progress and your 6-Digit Completion OTP alert is sent on WhatsApp.",
+                      "வந்துவிட்டார் என அழுத்தியவுடன் பணி தொடங்கும் மற்றும் 6-இலக்க நிறைவு OTP WhatsApp-ல் அனுப்பப்படும்."
+                    )}
                   </p>
                 </div>
 
@@ -322,7 +332,7 @@ export default function PublicWorkerTrackPage({
                     }`}
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
-                    {st.customerLabel}
+                    {language === "ta" ? st.customerLabelTa : st.customerLabel}
                   </div>
                 );
               })}
@@ -332,8 +342,10 @@ export default function PublicWorkerTrackPage({
               <div>
                 <h2 className="text-sm font-bold text-gray-900">Rate Your Site Work Service</h2>
                 <div className="mt-2 rounded-xl border border-green-200 bg-green-50/70 px-3 py-2 text-[11px] leading-relaxed text-green-900">
-                  <strong>Confidential Notice:</strong> Your star rating and written feedback are sent directly to{" "}
-                  <span className="ks-key-term">Kathir Solar Management / Admin only</span> and are never visible to field workers.
+                  {pick(
+                    "Confidential Notice: Your star rating and written feedback are sent directly to Kathir Solar Management / Admin only and are never visible to field workers.",
+                    "ரகசிய அறிவிப்பு: உங்கள் நட்சத்திர மதிப்பீடும் கருத்தும் கதிர் சோலார் நிர்வாகத்திற்கு மட்டுமே செல்லும்; களப் பணியாளர்களுக்குத் தெரியாது."
+                  )}
                 </div>
               </div>
               <form onSubmit={submitRating} className="space-y-3">

@@ -8,7 +8,7 @@ export type ActionResult<T = undefined> =
   | { ok: true; data?: T }
   | { ok: false; error: string; field?: "identifier" | "password" };
 
-const USERNAME_RE = /^[a-z0-9._-]{8,12}$/;
+const USERNAME_RE = /^[a-z0-9._-]{3,32}$/;
 
 const signInSchema = z.object({
   identifier: z.string().trim().min(1),
@@ -23,7 +23,7 @@ const workerSignupSchema = z
       .toLowerCase()
       .regex(
         USERNAME_RE,
-        "Username must be 8-12 characters using letters, numbers, dots, underscores, or hyphens."
+        "Username must be 3-32 characters using letters, numbers, dots, underscores, or hyphens."
       ),
     fullName: z.string().trim().min(2, "Enter your full name.").max(120),
     email: z.string().trim().email("Enter a valid email address."),
@@ -35,7 +35,10 @@ const workerSignupSchema = z
     emergencyContact: z.string().trim().max(120).optional().default(""),
     address: z.string().trim().min(4, "Enter your full address.").max(500),
     notes: z.string().trim().max(1000).optional().default(""),
-    password: z.string().min(8, "Password must be at least 8 characters.").max(128),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters using letters, numbers, or symbols.")
+      .max(128),
     confirmPassword: z.string(),
   })
   .refine((v) => v.password === v.confirmPassword, {

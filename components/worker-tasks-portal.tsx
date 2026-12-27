@@ -14,6 +14,7 @@ import {
   Search,
   UserCheck,
 } from "lucide-react";
+import { useWorkerLanguage } from "@/components/language-provider";
 import { supabase } from "@/lib/supabase";
 import {
   isSiteWorkCompleted,
@@ -23,6 +24,7 @@ import {
 } from "@/lib/types/dispatch";
 
 export default function WorkerTasksPortal({ userId }: { userId: string }) {
+  const { language, pick } = useWorkerLanguage();
   const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState<SiteWorkRow[]>([]);
   const [search, setSearch] = useState("");
@@ -94,7 +96,9 @@ export default function WorkerTasksPortal({ userId }: { userId: string }) {
         </div>
         <div className="inline-flex items-center gap-2 rounded-2xl border border-green-200 bg-green-50 px-4 py-2 text-xs font-semibold text-[#166534]">
           <UserCheck className="h-4 w-4" />
-          <span>{tasks.length} Assigned Tasks</span>
+          <span>
+            {tasks.length} {pick("Assigned Tasks", "ஒதுக்கப்பட்ட பணிகள்")}
+          </span>
         </div>
       </div>
 
@@ -186,7 +190,7 @@ export default function WorkerTasksPortal({ userId }: { userId: string }) {
                   <p className="flex items-center gap-1 truncate">
                     <MapPin className="h-3 w-3 shrink-0 text-[#D98024]" />
                     <span className="truncate">{task.site_address}</span>
-                    <span>· {stageLabel(task.stage)}</span>
+                    <span>· {stageLabel(task.stage, language)}</span>
                   </p>
                   {task.items_summary ? (
                     <p className="flex items-center gap-1 truncate font-medium text-gray-700">

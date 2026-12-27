@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Download, Smartphone, X } from "lucide-react";
 import { toast } from "sonner";
+import { useWorkerLanguage } from "@/components/language-provider";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -16,6 +17,7 @@ export default function WorkerAppDownloadButton({
   variant?: "header" | "card";
   className?: string;
 }) {
+  const { pick } = useWorkerLanguage();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [openModal, setOpenModal] = useState(false);
   const crmBaseUrl = (process.env.NEXT_PUBLIC_CRM_URL || "http://localhost:3000").replace(/\/$/, "");
@@ -90,19 +92,20 @@ export default function WorkerAppDownloadButton({
               <div className="rounded-2xl border border-green-200 bg-green-50/70 p-3.5 text-xs leading-relaxed text-green-950">
                 <p className="flex items-center gap-2 font-bold text-[#166534]">
                   <Smartphone className="h-4 w-4" />
-                  1-Tap Home Screen Install (Android &amp; iOS)
+                  {pick("1-Tap Home Screen Install (Android & iOS)", "முகப்புத் திரையில் 1-தட்டில் நிறுவு (Android & iOS)")}
                 </p>
                 <p className="mt-1">
-                  Open browser menu (<strong>⋮</strong> on Chrome Android or{" "}
-                  <strong>Share</strong> on iPhone Safari) and tap{" "}
-                  <strong>Add to Home screen / Install app</strong> to run the Worker Field App fullscreen.
+                  {pick(
+                    "Open browser menu (⋮ on Chrome Android or Share on iPhone Safari) and tap Add to Home screen / Install app to run the Worker Field App fullscreen.",
+                    "உலாவி மெனுவைத் திறந்து (Android Chrome-ல் ⋮ அல்லது iPhone Safari-ல் Share) Add to Home screen / Install app என்பதைத் தட்டவும்."
+                  )}
                 </p>
               </div>
 
               <a
                 href={`${crmBaseUrl}/downloads/kathir-solar-crm.apk`}
                 download="Kathir-Solar-CRM.apk"
-                onClick={() => toast.success("Downloading Android APK...")}
+                onClick={() => toast.success(pick("Downloading Android APK...", "ஆண்ட்ராய்டு APK பதிவிறக்கப்படுகிறது..."))}
                 className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
               >
                 <span className="inline-flex items-center gap-2.5">

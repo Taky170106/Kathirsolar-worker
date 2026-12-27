@@ -54,14 +54,52 @@ export interface SiteWorkRow {
 export const SITE_WORK_STAGES: Array<{
   key: DispatchStage;
   label: string;
+  labelTa: string;
   customerLabel: string;
+  customerLabelTa: string;
 }> = [
-  { key: "packed", label: "Work Scheduled", customerLabel: "Site Work Scheduled" },
-  { key: "eway_generated", label: "Staff Assigned", customerLabel: "Solar Technician Assigned" },
-  { key: "dispatched", label: "Team En Route", customerLabel: "Team On the Way to Site" },
-  { key: "in_transit", label: "Work In Progress", customerLabel: "Solar Site Work In Progress" },
-  { key: "delivered", label: "Ready for OTP Check", customerLabel: "Inspection & OTP Verification Ready" },
-  { key: "installed", label: "Work Completed", customerLabel: "Solar Site Work Completed" },
+  {
+    key: "packed",
+    label: "Work Scheduled",
+    labelTa: "பணி திட்டமிடப்பட்டது",
+    customerLabel: "Site Work Scheduled",
+    customerLabelTa: "தளப் பணி திட்டமிடப்பட்டது",
+  },
+  {
+    key: "eway_generated",
+    label: "Staff Assigned",
+    labelTa: "பணியாளர் ஒதுக்கப்பட்டார்",
+    customerLabel: "Solar Technician Assigned",
+    customerLabelTa: "சோலார் தொழில்நுட்ப வல்லுநர் ஒதுக்கப்பட்டார்",
+  },
+  {
+    key: "dispatched",
+    label: "Team En Route",
+    labelTa: "குழு தளத்திற்கு செல்கிறது",
+    customerLabel: "Team On the Way to Site",
+    customerLabelTa: "குழு தளத்திற்கு வந்துகொண்டிருக்கிறது",
+  },
+  {
+    key: "in_transit",
+    label: "Work In Progress",
+    labelTa: "தளப் பணி நடைபெறுகிறது",
+    customerLabel: "Solar Site Work In Progress",
+    customerLabelTa: "சோலார் தளப் பணி நடைபெறுகிறது",
+  },
+  {
+    key: "delivered",
+    label: "Ready for OTP Check",
+    labelTa: "OTP சரிபார்ப்புக்கு தயார்",
+    customerLabel: "Inspection & OTP Verification Ready",
+    customerLabelTa: "ஆய்வு & OTP சரிபார்ப்புக்குத் தயார்",
+  },
+  {
+    key: "installed",
+    label: "Work Completed",
+    labelTa: "பணி முடிந்தது",
+    customerLabel: "Solar Site Work Completed",
+    customerLabelTa: "சோலார் தளப் பணி முடிந்தது",
+  },
 ];
 
 export function stageIndex(stage: DispatchStage): number {
@@ -74,8 +112,10 @@ export function nextStageAfter(stage: DispatchStage): DispatchStage | null {
   return idx < SITE_WORK_STAGES.length - 1 ? SITE_WORK_STAGES[idx + 1].key : null;
 }
 
-export function stageLabel(stage: DispatchStage): string {
-  return SITE_WORK_STAGES.find((s) => s.key === stage)?.label ?? stage;
+export function stageLabel(stage: DispatchStage, language: "en" | "ta" = "en"): string {
+  const hit = SITE_WORK_STAGES.find((s) => s.key === stage);
+  if (!hit) return stage;
+  return language === "ta" ? hit.labelTa : hit.label;
 }
 
 export function isSiteWorkCompleted(

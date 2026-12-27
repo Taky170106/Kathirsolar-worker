@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { useWorkerLanguage } from "@/components/language-provider";
 import { supabase } from "@/lib/supabase";
 import type { AccountProfile } from "@/lib/types/auth";
 import {
@@ -93,6 +94,7 @@ function defaultMaturityInput(): string {
 }
 
 export default function SiteWorkPortal({ account }: { account: AccountProfile }) {
+  const { language, pick } = useWorkerLanguage();
   const searchParams = useSearchParams();
   const initialFilterParam = searchParams.get("filter");
   const resolvedFilter =
@@ -679,7 +681,7 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
               >
                 {SITE_WORK_STAGES.filter((s) => s.key !== "installed").map((s) => (
                   <option key={s.key} value={s.key}>
-                    {s.label}
+                    {language === "ta" ? s.labelTa : s.label}
                   </option>
                 ))}
               </select>
@@ -812,7 +814,10 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
           </div>
         </div>
         <p className="text-[11px] text-gray-500">
-          Work Ref IDs (<span className="font-mono font-semibold text-[#166534]">SITE + 15 chars</span>) are randomly created when clicking <strong>Save Site Work</strong>.
+          {pick(
+            "Work Ref IDs (SITE + 15 chars) are randomly created when clicking Save Site Work.",
+            "தளப் பணியைச் சேமி அழுத்தும்போது பணி Ref எண் (SITE + 15 எழுத்துகள்) தானாக உருவாகும்."
+          )}
         </p>
       </div>
 
@@ -877,7 +882,7 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
                         </span>
                       ) : null}
                       <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
-                        {stageLabel(row.stage)}
+                        {stageLabel(row.stage, language)}
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-gray-900">
@@ -916,7 +921,7 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
                             : "border-gray-100 bg-gray-50 text-gray-400"
                         }`}
                       >
-                        {st.label}
+                        {language === "ta" ? st.labelTa : st.label}
                       </div>
                     );
                   })}
@@ -925,7 +930,10 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
                 {/* Post-Installation Customer WhatsApp OTP & Feedback Flow (Only when Technician Assigned) */}
                 {!row.assigned_to ? (
                   <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs font-medium text-amber-900">
-                    Assign a technician first — Customer OTP and feedback only activate after a technician is assigned.
+                    {pick(
+                      "Assign a technician first — Customer OTP and feedback only activate after a technician is assigned.",
+                      "முதலில் தொழில்நுட்ப வல்லுநரை ஒதுக்கவும் — ஒதுக்கிய பின்னரே வாடிக்கையாளர் OTP & கருத்து செயல்படும்."
+                    )}
                   </div>
                 ) : !completed ? (
                   <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 md:flex-row md:items-center md:justify-between">
@@ -935,8 +943,10 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
                         Post-Installation Customer WhatsApp OTP Verification
                       </p>
                       <p className="mt-0.5 text-amber-800">
-                        Step 1: Send the 6-digit OTP to Customer WhatsApp (
-                        <strong>{row.customer_whatsapp || row.customer_phone}</strong>). Step 2: Enter the customer&apos;s WhatsApp OTP below to verify completion &amp; send Feedback link.
+                        {pick(
+                          `Step 1: Send the 6-digit OTP to Customer WhatsApp (${row.customer_whatsapp || row.customer_phone}). Step 2: Enter the customer's WhatsApp OTP below to verify completion & send Feedback link.`,
+                          `படி 1: வாடிக்கையாளர் WhatsApp (${row.customer_whatsapp || row.customer_phone})-க்கு 6-இலக்க OTP அனுப்பவும். படி 2: கீழே வாடிக்கையாளர் OTP-ஐ உள்ளிட்டு சரிபார்த்து கருத்து இணைப்பை அனுப்பவும்.`
+                        )}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -982,12 +992,21 @@ export default function SiteWorkPortal({ account }: { account: AccountProfile })
                     <div className="text-xs">
                       <p className="flex items-center gap-1.5 font-bold text-[#166534]">
                         <ShieldCheck className="h-4 w-4" />
-                        OTP Verified & Work Completed — Step 3: Admin Feedback Request
+                        {pick(
+                          "OTP Verified & Work Completed — Step 3: Admin Feedback Request",
+                          "OTP சரிபார்க்கப்பட்டு பணி முடிந்தது — படி 3: நிர்வாகி கருத்து கோரிக்கை"
+                        )}
                       </p>
                       <p className="mt-0.5 text-green-800">
                         {row.rated_at
-                          ? "Customer feedback received — routed privately to Kathir Solar Admin only."
-                          : `Send the confidential feedback link to Customer WhatsApp (${row.customer_whatsapp || row.customer_phone}). Responses go to Admin only.`}
+                          ? pick(
+                              "Customer feedback received — routed privately to Kathir Solar Admin only.",
+                              "வாடிக்கையாளர் கருத்து பெறப்பட்டது — கதிர் சோலார் நிர்வாகிக்கு மட்டுமே அனுப்பப்பட்டது."
+                            )
+                          : pick(
+                              `Send the confidential feedback link to Customer WhatsApp (${row.customer_whatsapp || row.customer_phone}). Responses go to Admin only.`,
+                              `ரகசிய கருத்து இணைப்பை வாடிக்கையாளர் WhatsApp (${row.customer_whatsapp || row.customer_phone})-க்கு அனுப்பவும். பதில்கள் நிர்வாகிக்கு மட்டுமே செல்லும்.`
+                            )}
                       </p>
                     </div>
                     <button

@@ -166,7 +166,8 @@ function WorkerShellInner({
             {account.full_name}
           </p>
           <p className="mt-0.5 font-mono text-xs font-semibold tracking-wider text-[#FFE36B]">
-            {account.employee_code || `@${account.username}`} · {account.designation || "FIELD WORKER"}
+            {account.employee_code || `@${account.username}`} ·{" "}
+            {account.designation || (lang === "ta" ? "களப் பணியாளர்" : "FIELD WORKER")}
           </p>
         </div>
       </header>
@@ -229,6 +230,7 @@ function WorkerShellInner({
             </a>
             <button
               type="button"
+              data-no-translate
               onClick={() => setLanguage(lang === "en" ? "ta" : "en")}
               className="ks-motion-tap rounded-2xl border border-green-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#166534] hover:bg-green-50"
             >

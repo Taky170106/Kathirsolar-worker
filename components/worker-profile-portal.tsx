@@ -4,6 +4,7 @@ import { useState } from "react";
 import { KeyRound, Loader2, Lock, MessageSquarePlus, Save, Star, UserRound } from "lucide-react";
 import { toast } from "sonner";
 
+import { useWorkerLanguage } from "@/components/language-provider";
 import { setWorkerPin, submitWorkerFeedback, updateMyWorkerProfile } from "@/lib/actions/auth";
 import { supabase } from "@/lib/supabase";
 import type { AccountProfile, WorkerFeedbackItem } from "@/lib/types/auth";
@@ -15,6 +16,7 @@ export default function WorkerProfilePortal({
   account: AccountProfile;
   initialFeedback: WorkerFeedbackItem[];
 }) {
+  const { pick } = useWorkerLanguage();
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPin, setSavingPin] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
@@ -124,8 +126,9 @@ export default function WorkerProfilePortal({
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Worker Profile & Security</h1>
         <p className="mt-1 text-xs text-gray-500">
-          Username: <strong>@{account.username}</strong> · Role: <strong>{account.role}</strong> ·{" "}
-          Status: <strong className="text-[#166534]">{account.status}</strong>
+          {pick("Username", "பயனர்பெயர்")}: <strong>@{account.username}</strong> ·{" "}
+          {pick("Role", "பங்கு")}: <strong>{account.role}</strong> ·{" "}
+          {pick("Status", "நிலை")}: <strong className="text-[#166534]">{account.status}</strong>
         </p>
       </div>
 

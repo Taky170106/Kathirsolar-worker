@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, Bell, BellRing, CheckCheck, ClipboardList, MapPin } from "lucide-react";
 import { toast } from "sonner";
 
+import { useWorkerLanguage } from "@/components/language-provider";
 import { supabase } from "@/lib/supabase";
 
 export interface WorkerNotifItem {
@@ -86,6 +87,7 @@ export default function WorkerNotificationBell({
   userId: string;
   variant?: "mobile-hero" | "desktop";
 }) {
+  const { pick } = useWorkerLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -277,7 +279,7 @@ export default function WorkerNotificationBell({
               <div className="flex items-center gap-2">
                 <BellRing className="h-4 w-4 text-[#166534]" />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#166534]">
-                  Field Alerts ({items.length})
+                  {pick("Field Alerts", "கள அறிவிப்புகள்")} ({items.length})
                 </span>
               </div>
               <div className="flex items-center gap-2">
