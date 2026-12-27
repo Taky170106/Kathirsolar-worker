@@ -26,7 +26,7 @@ import type { AccountProfile } from "@/lib/types/auth";
 
 const LABELS = {
   en: {
-    appName: "Kathir Solar Worker",
+    appName: "kathirsolar",
     subtitle: "Field Staff Portal",
     siteWork: "Site Work",
     completed: "Completed",

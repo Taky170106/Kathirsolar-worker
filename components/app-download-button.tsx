@@ -35,7 +35,7 @@ export default function WorkerAppDownloadButton({
       await deferredPrompt.prompt();
       const res = await deferredPrompt.userChoice;
       if (res.outcome === "accepted") {
-        toast.success("Kathir Solar Worker app installed!");
+        toast.success("kathirsolar app installed!");
         setOpenModal(false);
       }
       setDeferredPrompt(null);
@@ -71,10 +71,10 @@ export default function WorkerAppDownloadButton({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#D98024]">
-                  Field Worker App
+                  kathirsolar
                 </p>
                 <h2 className="mt-0.5 text-lg font-bold text-gray-900">
-                  Install Kathir Solar Worker App
+                  Install kathirsolar App
                 </h2>
               </div>
               <button

@@ -1,7 +1,7 @@
 {
-  "name": "Kathir Solar Worker Field App",
-  "short_name": "KS Worker",
-  "description": "Kathir Solar field technician app for customer site work, GPS arrival check-in, and OTP verification.",
+  "name": "kathirsolar",
+  "short_name": "kathirsolar",
+  "description": "kathirsolar field technician app for customer site work, GPS arrival check-in, and OTP verification.",
   "start_url": "/site-work",
   "display": "standalone",
   "background_color": "#F0FFF0",
