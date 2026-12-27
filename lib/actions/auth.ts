@@ -149,7 +149,7 @@ export async function signInWorker(
       }
       return {
         ok: false,
-        error: "Admin & Staff accounts must sign in at the main Kathir Solar CRM portal.",
+        error: "Admin & Staff accounts must sign in at the main KSCRM portal.",
       };
     }
 

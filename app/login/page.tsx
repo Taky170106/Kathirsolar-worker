@@ -99,7 +99,7 @@ function WorkerLoginForm() {
           <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#D98024]" />
             <span>
-              Administrator logins belong to the main Kathir Solar CRM portal. Only approved{" "}
+              Administrator logins belong to the main KSCRM portal. Only approved{" "}
               <strong>Worker</strong> accounts can access this app.
             </span>
           </div>

@@ -239,7 +239,7 @@ export default function WorkerNotificationBell({
     if (perm === "granted") {
       playWorkerChime();
       fireWorkerDeviceNotification(
-        "Kathir Solar Worker Alerts Active",
+        "kathirsolar Alerts Active",
         "You will be notified for assigned site jobs, GPS arrival & deadlines.",
         "ks-worker-enabled"
       );

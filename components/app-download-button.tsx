@@ -102,14 +102,14 @@ export default function WorkerAppDownloadButton({
               </div>
 
               <a
-                href="/downloads/kathir-solar-crm.apk"
-                download="Kathir-Solar-CRM.apk"
-                onClick={() => toast.success(pick("Downloading Android APK...", "ஆண்ட்ராய்டு APK பதிவிறக்கப்படுகிறது..."))}
+                href="/downloads/KSCRM.apk"
+                download="KSCRM.apk"
+                onClick={() => toast.success(pick("Downloading KSCRM APK...", "KSCRM APK பதிவிறக்கப்படுகிறது..."))}
                 className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Download className="h-4 w-4 text-[#FFE36B]" />
-                  Download Android APK
+                  Download KSCRM Android APK
                 </span>
                 <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
                   11.9 MB
