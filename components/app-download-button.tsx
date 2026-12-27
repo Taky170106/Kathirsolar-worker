@@ -88,17 +88,32 @@ export default function WorkerAppDownloadButton({
             </div>
 
             <div className="space-y-3">
+              <a
+                href="/downloads/KSW.apk"
+                download="KSW.apk"
+                onClick={() => toast.success(pick("Downloading KSW.apk...", "KSW.apk பதிவிறக்கப்படுகிறது..."))}
+                className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Download className="h-4 w-4 text-[#FFE36B]" />
+                  Download KSW Android APK
+                </span>
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
+                  APK
+                </span>
+              </a>
+
               {deferredPrompt ? (
                 <button
                   type="button"
                   onClick={handleInstallWorkerApp}
-                  className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
+                  className="ks-motion-tap flex w-full items-center justify-between rounded-2xl border border-green-200 bg-green-50/70 px-4 py-3 text-sm font-semibold text-[#166534] hover:bg-green-100"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Download className="h-4 w-4 text-[#FFE36B]" />
-                    Install KSW App
+                    <Smartphone className="h-4 w-4" />
+                    Install KSW Web App
                   </span>
-                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
+                  <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px]">
                     KSW
                   </span>
                 </button>
@@ -111,8 +126,8 @@ export default function WorkerAppDownloadButton({
                 </p>
                 <p className="mt-1">
                   {pick(
-                    "Open browser menu (⋮ on Chrome Android or Share on iPhone Safari) and tap Add to Home screen / Install app to install KSW fullscreen on this device.",
-                    "உலாவி மெனுவைத் திறந்து (Android Chrome-ல் ⋮ அல்லது iPhone Safari-ல் Share) Add to Home screen / Install app என்பதைத் தட்டி KSW ஆப்பை நிறுவவும்."
+                    "Open the downloaded KSW.apk to install the Android app, or tap Add to Home screen / Install app in your browser menu.",
+                    "பதிவிறக்கிய KSW.apk-ஐத் திறந்து ஆண்ட்ராய்டு ஆப்பை நிறுவவும் அல்லது உலாவி மெனுவில் Add to Home screen என்பதைத் தட்டவும்."
                   )}
                 </p>
               </div>

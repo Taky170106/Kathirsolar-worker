@@ -134,7 +134,15 @@ export async function signInWorker(
       return { ok: true, data: { redirectTo: "/pending" } };
     }
 
-    const crmUrl = (process.env.NEXT_PUBLIC_CRM_URL || "").trim().replace(/\/$/, "");
+    const origin = await requestOrigin();
+    const isLocalOrigin = origin.includes("localhost") || origin.includes("127.0.0.1");
+    const envCrmUrl = (process.env.NEXT_PUBLIC_CRM_URL || "").trim().replace(/\/$/, "");
+    const crmUrl =
+      envCrmUrl && (isLocalOrigin || !envCrmUrl.includes("localhost"))
+        ? envCrmUrl
+        : isLocalOrigin
+        ? "http://localhost:3000"
+        : "https://kathir-solar-crm.vercel.app";
     const emailLower = (profile.email || resolved || "").toLowerCase();
 
     if (profile.role === "admin" || emailLower.includes(".staff@")) {
