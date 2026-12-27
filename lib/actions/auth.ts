@@ -213,7 +213,15 @@ export async function signUpWorker(
   });
 
   if (error) {
-    return { ok: false, error: error.message || "Could not create worker account." };
+    const rawMsg = error.message || "";
+    if (/database error saving new user/i.test(rawMsg)) {
+      return {
+        ok: false,
+        error:
+          "Database rejected signup: apply migration 20261228_worker_username_flexible_length.sql in Supabase SQL Editor (or try a unique username/email).",
+      };
+    }
+    return { ok: false, error: rawMsg || "Could not create worker account." };
   }
 
   return { ok: true, data: { confirmationRequired: !data.session } };
