@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --ks-green: #166534;
+  --ks-teal: #235A50;
+  --ks-highlight: #FFE36B;
+  --ks-gold: #F5B841;
+  --ks-amber: #D98024;
+  --ks-mint: #F0FFF0;
+}
+
+body {
+  background-color: #F0FFF0;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(255, 227, 107, 0.42) 0%, rgba(255, 227, 107, 0) 42%),
+    radial-gradient(circle at 86% 18%, rgba(35, 90, 80, 0.18) 0%, rgba(35, 90, 80, 0) 44%),
+    radial-gradient(circle at 75% 88%, rgba(22, 101, 52, 0.16) 0%, rgba(22, 101, 52, 0) 46%);
+  background-attachment: fixed;
+  color: #111827;
+}
+
+.worker-glass-shell :is(.rounded-3xl, .rounded-2xl).bg-white {
+  background-color: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 8px 28px -10px rgba(22, 101, 52, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@keyframes ks-nav-pop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.ks-motion-tap {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ks-motion-tap:active {
+  transform: scale(0.92);
+}
+
+.ks-nav-active {
+  animation: ks-nav-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.worker-glass-shell :is(input, select, textarea) {
+  border-radius: 0.9rem;
+}
+
+.worker-glass-shell :is(button, a[href]) {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.worker-glass-shell :is(button, a[href]):active {
+  transform: scale(0.95);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.ks-key-term {
+  background-color: rgba(255, 227, 107, 0.72);
+  color: #166534;
+  text-decoration-line: underline;
+  text-decoration-color: #D98024;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  padding: 0.08rem 0.35rem;
+  border-radius: 0.45rem;
+  font-weight: 700;
+}
