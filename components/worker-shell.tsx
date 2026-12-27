@@ -26,7 +26,7 @@ import type { AccountProfile } from "@/lib/types/auth";
 
 const LABELS = {
   en: {
-    appName: "kathirsolar",
+    appName: "KSW",
     subtitle: "Field Staff Portal",
     siteWork: "Site Work",
     completed: "Completed",
@@ -35,7 +35,7 @@ const LABELS = {
     logout: "Logout",
   },
   ta: {
-    appName: "கதிர் சோலார் பணியாளர்",
+    appName: "KSW",
     subtitle: "களப் பணி தளம்",
     siteWork: "தளப் பணி",
     completed: "முடிந்தவை",

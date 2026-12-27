@@ -18,9 +18,9 @@ const HAS_TAMIL_RE = /[\u0B80-\u0BFF]/;
 
 const WORKER_TA_MAP: Record<string, string> = {
   // Navigation & shell
-  "kathirsolar": "கதிர்சோலார்",
-  "install kathirsolar app": "kathirsolar ஆப்பை நிறுவு",
-  "kathir solar worker": "kathirsolar",
+  "ksw": "KSW",
+  "install ksw app": "KSW ஆப்பை நிறுவு",
+  "kathir solar worker": "KSW",
   "field staff portal": "களப் பணி தளம்",
   "site work": "தளப் பணி",
   "my tasks": "என் பணிகள்",

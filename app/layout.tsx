@@ -12,10 +12,10 @@ const notoTamil = Noto_Sans_Tamil({
 });
 
 export const metadata: Metadata = {
-  title: "kathirsolar",
-  applicationName: "kathirsolar",
+  title: "KSW",
+  applicationName: "KSW",
   description:
-    "kathirsolar field worker portal for site work completion, WhatsApp OTP verification, assigned tasks & worker profile.",
+    "KSW field worker portal for site work completion, WhatsApp OTP verification, assigned tasks & worker profile.",
   manifest: "/manifest.webmanifest",
 };
 
