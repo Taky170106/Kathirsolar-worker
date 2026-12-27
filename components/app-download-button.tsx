@@ -20,7 +20,6 @@ export default function WorkerAppDownloadButton({
   const { pick } = useWorkerLanguage();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [openModal, setOpenModal] = useState(false);
-  const crmBaseUrl = (process.env.NEXT_PUBLIC_CRM_URL || "http://localhost:3000").replace(/\/$/, "");
 
   useEffect(() => {
     function onBeforeInstall(e: Event) {
@@ -103,7 +102,7 @@ export default function WorkerAppDownloadButton({
               </div>
 
               <a
-                href={`${crmBaseUrl}/downloads/kathir-solar-crm.apk`}
+                href="/downloads/kathir-solar-crm.apk"
                 download="Kathir-Solar-CRM.apk"
                 onClick={() => toast.success(pick("Downloading Android APK...", "ஆண்ட்ராய்டு APK பதிவிறக்கப்படுகிறது..."))}
                 className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
@@ -113,7 +112,7 @@ export default function WorkerAppDownloadButton({
                   Download Android APK
                 </span>
                 <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
-                  APK
+                  11.9 MB
                 </span>
               </a>
             </div>
