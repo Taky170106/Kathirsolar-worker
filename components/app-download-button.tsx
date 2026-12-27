@@ -88,6 +88,22 @@ export default function WorkerAppDownloadButton({
             </div>
 
             <div className="space-y-3">
+              {deferredPrompt ? (
+                <button
+                  type="button"
+                  onClick={handleInstallWorkerApp}
+                  className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Download className="h-4 w-4 text-[#FFE36B]" />
+                    Install KSW App
+                  </span>
+                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
+                    KSW
+                  </span>
+                </button>
+              ) : null}
+
               <div className="rounded-2xl border border-green-200 bg-green-50/70 p-3.5 text-xs leading-relaxed text-green-950">
                 <p className="flex items-center gap-2 font-bold text-[#166534]">
                   <Smartphone className="h-4 w-4" />
@@ -95,26 +111,11 @@ export default function WorkerAppDownloadButton({
                 </p>
                 <p className="mt-1">
                   {pick(
-                    "Open browser menu (⋮ on Chrome Android or Share on iPhone Safari) and tap Add to Home screen / Install app to run the Worker Field App fullscreen.",
-                    "உலாவி மெனுவைத் திறந்து (Android Chrome-ல் ⋮ அல்லது iPhone Safari-ல் Share) Add to Home screen / Install app என்பதைத் தட்டவும்."
+                    "Open browser menu (⋮ on Chrome Android or Share on iPhone Safari) and tap Add to Home screen / Install app to install KSW fullscreen on this device.",
+                    "உலாவி மெனுவைத் திறந்து (Android Chrome-ல் ⋮ அல்லது iPhone Safari-ல் Share) Add to Home screen / Install app என்பதைத் தட்டி KSW ஆப்பை நிறுவவும்."
                   )}
                 </p>
               </div>
-
-              <a
-                href="/downloads/KSCRM.apk"
-                download="KSCRM.apk"
-                onClick={() => toast.success(pick("Downloading KSCRM APK...", "KSCRM APK பதிவிறக்கப்படுகிறது..."))}
-                className="ks-motion-tap flex w-full items-center justify-between rounded-2xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-800"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Download className="h-4 w-4 text-[#FFE36B]" />
-                  Download KSCRM Android APK
-                </span>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px]">
-                  11.9 MB
-                </span>
-              </a>
             </div>
           </div>
         </div>

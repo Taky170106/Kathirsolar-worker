@@ -219,15 +219,18 @@ function WorkerShellInner({
               variant="header"
               className="border-green-200 bg-green-50 text-[#166534] hover:bg-green-100"
             />
-            <a
-              href={process.env.NEXT_PUBLIC_WEBSITE_URL || "http://localhost:4173"}
-              target="_blank"
-              rel="noreferrer"
-              className="ks-motion-tap inline-flex items-center gap-1 rounded-2xl border border-green-200 bg-green-50/70 px-3 py-1.5 text-xs font-semibold text-[#166534] hover:bg-green-100"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              Kathir Solar
-            </a>
+            {process.env.NEXT_PUBLIC_WEBSITE_URL &&
+            !process.env.NEXT_PUBLIC_WEBSITE_URL.includes("localhost") ? (
+              <a
+                href={process.env.NEXT_PUBLIC_WEBSITE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="ks-motion-tap inline-flex items-center gap-1 rounded-2xl border border-green-200 bg-green-50/70 px-3 py-1.5 text-xs font-semibold text-[#166534] hover:bg-green-100"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                Kathir Solar
+              </a>
+            ) : null}
             <button
               type="button"
               data-no-translate
